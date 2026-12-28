@@ -17,7 +17,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install Syft and Grype
+      - name: Install tools
         run: ./scripts/install-tools.sh
 
       - name: Check exit codes
@@ -34,6 +34,9 @@ jobs:
           check unpinned/none 1
           check unpinned/one-missing 1
           check unpinned/other-file 1
+
+      - name: Check secret scan
+        run: ./scripts/test-secrets.sh
 
   test-reusable:
     uses: ./.github/workflows/scan.yml
