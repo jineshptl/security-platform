@@ -35,3 +35,7 @@ Should exit 2.
 ## Limits
 
 Checks packages only. Not code, secrets or Terraform.
+
+## CI
+
+GitHub Actions runs the scan tests on every PR.
