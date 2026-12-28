@@ -1,0 +1,18 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Generated scan output
+reports/
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Keys and Terraform
+*.pem
+*.tfvars
+*.tfstate*
+.terraform/
