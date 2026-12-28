@@ -1,3 +1,4 @@
 jineshptl/python-demo-app
 jineshptl/node-orders-api
 jineshptl/go-inventory-service
+jineshptl/java-report-service
