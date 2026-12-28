@@ -11,7 +11,7 @@ brew install syft grype jq
 ## Scan
 
 ```bash
-./scripts/scan.sh ../python-demo-app
+./scripts/scan-url.sh https://github.com/jineshptl/python-demo-app
 ```
 
 Fails on high or critical.
