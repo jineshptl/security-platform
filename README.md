@@ -1,26 +1,70 @@
 # Security Platform
 
-Shared security checks for my repos.
+Checks my repos for vulnerable packages.
 
-## Scan
+## What it does
+
+1. Lists every package in an app (Syft)
+2. Checks them for known vulnerabilities (Grype)
+3. Fails on high or critical
+4. Blocks the pull request
+
+## Setup
 
 ```bash
-brew install syft grype jq
+git clone https://github.com/jineshptl/security-platform.git
+cd security-platform
+brew install syft grype jq gh
+gh auth login
+```
+
+## Commands
+
+Scan a GitHub repo (public):
+
+```bash
 ./scripts/scan-url.sh https://github.com/jineshptl/python-demo-app
 ```
 
-Fails on high or critical.
+Scan a local folder:
+
+```bash
+./scripts/scan.sh path/to/app
+```
+
+List packages only:
+
+```bash
+./scripts/sbom.sh path/to/app
+```
+
+Test the scanner, should fail:
+
+```bash
+./scripts/scan.sh known-vulnerable/high-flask
+```
+
+See the result code, right after a scan:
+
+```bash
+echo $?
+```
+
+- 0 = pass
+- 2 = high or critical found
+- other = scan broke
 
 ## Add to a repo
 
-Copy [security.yml](https://github.com/jineshptl/python-demo-app/blob/main/.github/workflows/security.yml)
-
-## Block bad PRs
-
-Add the repo to `policy/repos.txt`, then:
+1. Copy [security.yml](https://github.com/jineshptl/python-demo-app/blob/main/.github/workflows/security.yml) to `.github/workflows/` and merge it
+2. Add the repo to `policy/repos.txt`
+3. Block bad pull requests (needs admin access):
 
 ```bash
 ./scripts/protect-all.sh
 ```
 
-Checks packages only.
+## Limits
+
+- packages only, not code, secrets or Terraform
+- Python packages need exact versions
