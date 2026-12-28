@@ -37,3 +37,4 @@ Python packages need exact versions, like flask==3.1.3.
 - Terraform settings
 - Some Go and Java packages
 - Python projects with only pyproject.toml
+- Secrets outside Git, like in PR comments or CI settings
