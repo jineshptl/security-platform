@@ -24,13 +24,16 @@ jobs:
         run: |
           check() {
             code=0
-            ./scripts/scan.sh "known-vulnerable/$1" || code=$?
+            ./scripts/scan.sh "$1" || code=$?
             echo "$1: got $code, want $2"
             [ "$code" -eq "$2" ]
           }
-          check critical-pyyaml 2
-          check high-flask 2
-          check low-flask 0
+          check known-vulnerable/critical-pyyaml 2
+          check known-vulnerable/high-flask 2
+          check known-vulnerable/low-flask 0
+          check unpinned/none 1
+          check unpinned/one-missing 1
+          check unpinned/other-file 1
 
   test-reusable:
     uses: ./.github/workflows/scan.yml
