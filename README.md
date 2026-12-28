@@ -40,5 +40,6 @@ A shared security scanner for my GitHub repos.
 - Does not check Terraform settings.
 - Python packages need exact versions.
 - Some Go and Java packages may be missed.
+- Does not check for secrets outside Git, like PR comments.
 
 More: [Security Platform Guide](confluence/security-platform.md)

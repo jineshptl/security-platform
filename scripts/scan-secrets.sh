@@ -14,5 +14,15 @@ case "$target" in
     ;;
 esac
 
+# a partial clone has no old commits, so deleted keys would be missed
+partial="$(git -C "$target" rev-parse --is-shallow-repository)"
+if [ "$partial" = "true" ]; then
+  echo "partial clone, run this first: git fetch --unshallow" >&2
+  exit 1
+fi
+
 # --redact hides the secret, because logs of public repos are public
-betterleaks git "$target" --redact --no-banner --exit-code 2
+# --no-allow-signatures stops a code comment from hiding a key
+# --include adds places that are skipped by default
+betterleaks git "$target" --redact --no-banner --exit-code 2 \
+  --no-allow-signatures --include=merges,commit-messages
