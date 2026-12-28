@@ -4,13 +4,14 @@ A shared security scanner for my GitHub repos.
 
 - Syft lists packages.
 - Grype checks for vulnerabilities.
-- GitHub Actions blocks PRs with high or critical issues.
+- Betterleaks looks for passwords and keys.
+- GitHub Actions blocks PRs with serious issues.
 
 ## Setup
 
     git clone https://github.com/jineshptl/security-platform.git
     cd security-platform
-    brew install syft grype jq gh
+    brew install syft grype betterleaks jq gh
     gh auth login
 
 ## Scan
@@ -19,11 +20,12 @@ A shared security scanner for my GitHub repos.
     ./scripts/scan.sh path/to/app
     ./scripts/sbom.sh path/to/app
     ./scripts/scan-all.sh
+    ./scripts/scan-secrets.sh https://github.com/OWNER/REPO
 
 ## Exit Codes
 
 - 0 = Pass
-- 2 = High or critical vulnerability
+- 2 = High or critical vulnerability, or a secret
 - Other = Error
 
 ## Add a Repo
@@ -34,7 +36,7 @@ A shared security scanner for my GitHub repos.
 
 ## Limits
 
-- Checks packages, not code or secrets.
+- Does not check your own code for bugs.
 - Does not check Terraform settings.
 - Python packages need exact versions.
 - Some Go and Java packages may be missed.

@@ -20,6 +20,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: app
+          fetch-depth: 0 # full history, to find deleted secrets
           persist-credentials: false
 
       - name: Get the scan scripts
@@ -30,10 +31,14 @@ jobs:
           path: platform
           persist-credentials: false
 
-      - name: Install Syft and Grype
+      - name: Install tools
         run: ./platform/scripts/install-tools.sh
 
-      - name: Scan
+      - name: Scan packages
         env:
           SCAN_PATH: ${{ inputs.path }}
         run: ./platform/scripts/scan.sh "app/$SCAN_PATH"
+
+      - name: Scan for secrets
+        if: ${{ !cancelled() }}
+        run: ./platform/scripts/scan-secrets.sh app
