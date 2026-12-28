@@ -1,76 +1,42 @@
 # Security Platform
 
-Checks my repos for vulnerable packages.
+A shared security scanner for my GitHub repos.
 
-## What it does
-
-1. Lists every package in an app (Syft)
-2. Checks them for known vulnerabilities (Grype)
-3. Fails on high or critical
-4. Blocks the pull request
+- Syft lists packages.
+- Grype checks for vulnerabilities.
+- GitHub Actions blocks PRs with high or critical issues.
 
 ## Setup
 
-```bash
-git clone https://github.com/jineshptl/security-platform.git
-cd security-platform
-brew install syft grype jq gh
-gh auth login
-```
+    git clone https://github.com/jineshptl/security-platform.git
+    cd security-platform
+    brew install syft grype jq gh
+    gh auth login
 
-## Commands
+## Scan
 
-Scan a GitHub repo (public):
+    ./scripts/scan-url.sh https://github.com/OWNER/REPO
+    ./scripts/scan.sh path/to/app
+    ./scripts/sbom.sh path/to/app
+    ./scripts/scan-all.sh
 
-```bash
-./scripts/scan-url.sh https://github.com/jineshptl/python-demo-app
-```
+## Exit Codes
 
-Scan a local folder:
+- 0 = Pass
+- 2 = High or critical vulnerability
+- Other = Error
 
-```bash
-./scripts/scan.sh path/to/app
-```
+## Add a Repo
 
-List packages only:
-
-```bash
-./scripts/sbom.sh path/to/app
-```
-
-Test the scanner, should fail:
-
-```bash
-./scripts/scan.sh known-vulnerable/high-flask
-```
-
-See the result code, right after a scan:
-
-```bash
-echo $?
-```
-
-- 0 = pass
-- 2 = high or critical found
-- other = scan broke
-
-## Add to a repo
-
-1. Copy [security.yml](https://github.com/jineshptl/python-demo-app/blob/main/.github/workflows/security.yml) to `.github/workflows/` and merge it
-2. Add the repo to `policy/repos.txt`
-3. Block bad pull requests (needs admin access):
-
-```bash
-./scripts/protect-all.sh
-```
-
-This repo has its own rule, because its checks have different names:
-
-```bash
-./scripts/protect.sh jineshptl/security-platform policy/protect-platform.json
-```
+1. Copy [security.yml](https://github.com/jineshptl/python-demo-app/blob/main/.github/workflows/security.yml) into .github/workflows/ and merge it.
+2. Add OWNER/REPO to policy/repos.txt.
+3. Run ./scripts/protect-all.sh.
 
 ## Limits
 
-- packages only, not code, secrets or Terraform
-- Python packages need exact versions
+- Checks packages, not code or secrets.
+- Does not check Terraform settings.
+- Python packages need exact versions.
+- Some Go and Java packages may be missed.
+
+More: [Security Platform Guide](confluence/security-platform.md)
