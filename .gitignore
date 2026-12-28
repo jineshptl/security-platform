@@ -16,3 +16,6 @@ reports/
 *.tfvars
 *.tfstate*
 .terraform/
+
+# Local notes
+docs/ai/
