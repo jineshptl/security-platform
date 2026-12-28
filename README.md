@@ -2,40 +2,25 @@
 
 Shared security checks for my repos.
 
-## Setup
-
-```bash
-brew install syft grype jq
-```
-
 ## Scan
 
 ```bash
-# GitHub link (public repos)
+brew install syft grype jq
 ./scripts/scan-url.sh https://github.com/jineshptl/python-demo-app
-
-# local folder
-./scripts/scan.sh ../python-demo-app
 ```
 
-Exit code:
+Fails on high or critical.
 
-- 0 = pass
-- 2 = high or critical found
-- other = scan broke
+## Add to a repo
 
-## Test
+Copy [security.yml](https://github.com/jineshptl/python-demo-app/blob/main/.github/workflows/security.yml)
+
+## Block bad PRs
+
+Add the repo to `policy/repos.txt`, then:
 
 ```bash
-./scripts/scan.sh known-vulnerable/high-flask
+./scripts/protect-all.sh
 ```
 
-Should exit 2.
-
-## Limits
-
-Checks packages only. Not code, secrets or Terraform.
-
-## CI
-
-GitHub Actions runs the scan tests on every PR.
+Checks packages only.
