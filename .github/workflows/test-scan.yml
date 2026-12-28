@@ -1,0 +1,42 @@
+name: Test scan
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Syft and Grype
+        run: |
+          install_tool() {
+            file="$1_$2_linux_amd64.tar.gz"
+            curl -sSfLO "https://github.com/anchore/$1/releases/download/v$2/$file"
+            echo "$3  $file" | sha256sum --check
+            sudo tar -xzf "$file" -C /usr/local/bin "$1"
+            rm "$file"
+          }
+          install_tool syft 1.58.0 8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8
+          install_tool grype 0.124.0 eac3d7bfde660dcf286c32da3e470e1dd957fe5fe31bf4b32967587b35fb28fe
+
+      - name: Check exit codes
+        run: |
+          check() {
+            code=0
+            ./scripts/scan.sh "known-vulnerable/$1" || code=$?
+            echo "$1: got $code, want $2"
+            [ "$code" -eq "$2" ]
+          }
+          check critical-pyyaml 2
+          check high-flask 2
+          check low-flask 0
