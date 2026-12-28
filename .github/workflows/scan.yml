@@ -1,0 +1,39 @@
+name: Scan
+
+on:
+  workflow_call:
+    inputs:
+      path:
+        description: Folder to scan
+        type: string
+        default: "."
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Get the app
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: app
+          persist-credentials: false
+
+      - name: Get the scan scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: platform
+          persist-credentials: false
+
+      - name: Install Syft and Grype
+        run: ./platform/scripts/install-tools.sh
+
+      - name: Scan
+        env:
+          SCAN_PATH: ${{ inputs.path }}
+        run: ./platform/scripts/scan.sh "app/$SCAN_PATH"
