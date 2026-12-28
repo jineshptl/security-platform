@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# usage: scripts/protect.sh jineshptl/python-demo-app
+# usage: scripts/protect.sh OWNER/REPO [rule file]
 set -euo pipefail
 
 repo="${1:?give owner/repo}"
-rule="$(dirname "$0")/../policy/protect-main.json"
+rule="${2:-$(dirname "$0")/../policy/protect-main.json}"
 
 id="$(gh api "repos/$repo/rulesets" --jq '.[] | select(.name == "protect main") | .id')"
 
