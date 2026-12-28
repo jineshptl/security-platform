@@ -64,6 +64,12 @@ echo $?
 ./scripts/protect-all.sh
 ```
 
+This repo has its own rule, because its checks have different names:
+
+```bash
+./scripts/protect.sh jineshptl/security-platform policy/protect-platform.json
+```
+
 ## Limits
 
 - packages only, not code, secrets or Terraform
