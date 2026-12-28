@@ -2,11 +2,24 @@
 
 Shared security checks for my repos.
 
-## Test .gitignore
+## Setup
 
 ```bash
-git check-ignore -v .env prod.tfvars reports/sbom.json
+brew install syft grype jq
 ```
 
-Should show all 3 files which were added into gitignore.
+## Scan
 
+```bash
+./scripts/scan.sh ../python-demo-app
+```
+
+Fails on high or critical.
+
+## Test
+
+```bash
+./scripts/scan.sh known-vulnerable/high-flask
+```
+
+Should fail.
