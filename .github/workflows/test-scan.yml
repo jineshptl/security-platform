@@ -41,6 +41,9 @@ jobs:
       - name: Check findings table
         run: ./scripts/test-findings.sh
 
+      - name: Check exceptions
+        run: ./scripts/test-exceptions.sh
+
   test-reusable:
     uses: ./.github/workflows/scan.yml
     with:

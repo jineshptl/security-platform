@@ -37,6 +37,14 @@ A shared security scanner for my GitHub repos.
 2. Add OWNER/REPO to policy/repos.txt.
 3. Run ./scripts/protect-all.sh.
 
+## Exceptions
+
+To accept a finding for a short time, add it to policy/exceptions.json with a PR.
+Every field is required. After end_date, the finding fails the scan again.
+
+    [{"repo": "OWNER/REPO", "package": "NAME", "id": "CVE-ID",
+      "owner": "WHO", "reason": "WHY", "end_date": "YYYY-MM-DD"}]
+
 ## Limits
 
 - Does not check your own code for bugs.
