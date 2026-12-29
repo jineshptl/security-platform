@@ -38,6 +38,9 @@ jobs:
       - name: Check secret scan
         run: ./scripts/test-secrets.sh
 
+      - name: Check findings table
+        run: ./scripts/test-findings.sh
+
   test-reusable:
     uses: ./.github/workflows/scan.yml
     with:
