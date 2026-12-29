@@ -53,4 +53,4 @@ Every field is required. After end_date, the finding fails the scan again.
 - Some Go and Java packages may be missed.
 - Does not check for secrets outside Git, like PR comments.
 
-More: [Security Platform Guide](confluence/security-platform.md)
+More: [Release a new version](docs/new-version.md), [Drills](docs/drills.md), [Security Platform Guide](confluence/security-platform.md)
