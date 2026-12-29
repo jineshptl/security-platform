@@ -50,6 +50,7 @@ Every field is required. After end_date, the finding fails the scan again.
 - Does not check your own code for bugs.
 - Does not check Terraform settings.
 - Python packages need exact versions.
+- A project without a lock file can pass without being checked.
 - Some Go and Java packages may be missed.
 - Does not check for secrets outside Git, like PR comments.
 
