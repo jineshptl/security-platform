@@ -8,7 +8,7 @@
 4. Betterleaks looks for passwords and keys, including in old commits.
 5. High or critical issues, or a secret, block the PR.
 
-Nightly scans check all repos for new vulnerabilities.
+Nightly scans check the packages of every repo in policy/repos.txt. They do not look for secrets.
 
 ## Add a Repo
 
@@ -37,4 +37,5 @@ Python packages need exact versions, like flask==3.1.3.
 - Terraform settings
 - Some Go and Java packages
 - Python projects with only pyproject.toml
+- Projects without a lock file, like Node without package-lock.json
 - Secrets outside Git, like in PR comments or CI settings

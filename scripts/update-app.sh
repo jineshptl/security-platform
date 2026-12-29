@@ -14,6 +14,8 @@ trap 'rm -rf "$tmp"' EXIT
 gh repo clone "$repo" "$tmp/app" -- --quiet
 cd "$tmp/app"
 
+grep -qs "scan.yml@" .github/workflows/security.yml || { echo "$repo is not connected to the scan" >&2; exit 1; }
+
 perl -pi -e 's{scan\.yml\@.*}{scan.yml\@$ENV{sha} # $ENV{version}}' .github/workflows/security.yml
 if git diff --quiet; then
   echo "$repo already uses $version"

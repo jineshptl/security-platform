@@ -2,6 +2,7 @@
 
 Break an app on purpose and check that the scan catches it.
 Everything runs on a copy in /tmp, so nothing real changes.
+Run the commands from the security-platform folder.
 
     rm -rf /tmp/drill
     git clone -q https://github.com/jineshptl/python-demo-app.git /tmp/drill
