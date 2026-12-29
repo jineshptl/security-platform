@@ -9,6 +9,13 @@ A shared security scanner for my GitHub repos.
 
 ![Scan results](docs/scan.png)
 
+## How it works
+
+    pull request -> scan.yml -> list packages -> find vulnerabilities -> find secrets -> merge or block
+    every night  -> nightly.yml -> check the packages of every repo in policy/repos.txt
+
+Each app has one small file, `security.yml`, that calls `scan.yml` here.
+
 ## Setup
 
     git clone https://github.com/jineshptl/security-platform.git
@@ -44,6 +51,41 @@ Every field is required. After end_date, the finding fails the scan again.
 
     [{"repo": "OWNER/REPO", "package": "NAME", "id": "CVE-ID",
       "owner": "WHO", "reason": "WHY", "end_date": "YYYY-MM-DD"}]
+
+## Files
+
+Workflows (`.github/workflows/`)
+
+- `scan.yml`: the scan every app uses
+- `nightly.yml`: scans all apps every night
+- `test-scan.yml`: tests the scanner itself
+
+Policy (`policy/`)
+
+- `repos.txt`: which apps are covered
+- `exceptions.json`: findings we accept for a short time
+- `protect-main.json`: merge rules for the apps
+- `protect-platform.json`: merge rules for this repo
+
+Scripts (`scripts/`)
+
+- `scan.sh`: scans one folder
+- `scan-url.sh`: scans one GitHub repo
+- `scan-all.sh`: scans all apps and shows one table
+- `scan-secrets.sh`: looks for passwords and keys
+- `sbom.sh`: lists the packages
+- `findings.sh`: turns a report into table rows
+- `exceptions.sh`: checks the exceptions
+- `coverage.sh`: shows which repos are not scanned
+- `update-app.sh`: moves an app to a new version
+- `protect.sh`, `protect-all.sh`: apply the merge rules
+- `install-tools.sh`: installs the tools in GitHub Actions
+- `test-*.sh`: tests for the scripts
+
+Test apps
+
+- `known-vulnerable/`: old packages to test the scan
+- `unpinned/`: packages with no version, the scan must stop
 
 ## Limits
 
