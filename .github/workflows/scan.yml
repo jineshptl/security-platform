@@ -31,13 +31,25 @@ jobs:
           path: platform
           persist-credentials: false
 
+      - name: Get the newest exceptions
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          # the platform tests its own version, every other repo uses main
+          ref: ${{ github.repository == job.workflow_repository && job.workflow_sha || 'main' }}
+          sparse-checkout: policy/exceptions.json
+          sparse-checkout-cone-mode: false
+          path: exceptions
+          persist-credentials: false
+
       - name: Install tools
         run: ./platform/scripts/install-tools.sh
 
       - name: Scan packages
         env:
           SCAN_PATH: ${{ inputs.path }}
-        run: ./platform/scripts/scan.sh "app/$SCAN_PATH"
+          EXCEPTIONS_FILE: exceptions/policy/exceptions.json
+        run: ./platform/scripts/scan.sh "app/$SCAN_PATH" "$GITHUB_REPOSITORY"
 
       - name: Scan for secrets
         if: ${{ !cancelled() }}
