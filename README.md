@@ -7,6 +7,8 @@ A shared security scanner for my GitHub repos.
 - Betterleaks looks for passwords and keys.
 - GitHub Actions blocks PRs with serious issues.
 
+![Scan results](docs/scan.png)
+
 ## Setup
 
     git clone https://github.com/jineshptl/security-platform.git
