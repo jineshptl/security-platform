@@ -19,6 +19,7 @@ A shared security scanner for my GitHub repos.
     ./scripts/scan-url.sh https://github.com/OWNER/REPO
     ./scripts/scan.sh path/to/app
     ./scripts/sbom.sh path/to/app
+    ./scripts/coverage.sh
     ./scripts/scan-all.sh
     ./scripts/scan-secrets.sh https://github.com/OWNER/REPO
 
