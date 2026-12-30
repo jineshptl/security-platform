@@ -4,3 +4,4 @@ jineshptl/go-inventory-service
 jineshptl/java-report-service
 jineshptl/finance-report-script
 jineshptl/terraform-aws-storage
+kzarzycki/powerpoint-mcp
