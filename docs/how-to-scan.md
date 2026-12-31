@@ -22,6 +22,8 @@ To see what a problem looks like, scan a test app from this repo:
 echo "exit: $?"
 ```
 
+![Flask 2.2.2 has a High problem, fixed in 2.2.5](scan-one.png)
+
 **2. Look for leaked passwords and keys**
 
 ```bash
@@ -30,6 +32,8 @@ echo "exit: $?"
 ```
 
 This checks old commits too. The secret itself is hidden in the output.
+
+![A key found in key.py, shown as REDACTED](leak.png)
 
 ## Scan many repos
 
@@ -44,6 +48,8 @@ echo "exit: $?"
 ```
 
 The last tables show pass or fail for each repo, and every problem with the version that fixes it.
+
+![Six repos pass, with 0 findings](scan-many.png)
 
 **2. Leaks in every repo**
 

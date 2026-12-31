@@ -64,6 +64,8 @@ This makes a fake key in a new folder. Never use a real one, and don't push it.
 
 Fails with exit 2, even though the file is gone.
 
+![A key found in key.py, shown as REDACTED](leak.png)
+
 Fix: make a new key and turn off the old one. Then clean up the code.
 
 ## 7. Only part of the history
@@ -93,6 +95,8 @@ Fix: upgrade the package. If it needs more time, the owner asks for a new end da
     ./scripts/scan-all.sh /tmp/repos.txt; echo "exit: $?"
 
 The good repo is still scanned. The other says `SCAN FAILED`, and the run ends with exit 1.
+
+![One repo passes and one says SCAN FAILED](scan-failed.png)
 
 Fix: check the name and that you have access. Don't count it as clean.
 
