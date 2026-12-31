@@ -96,4 +96,4 @@ Test apps
 - Some Go and Java packages may be missed.
 - Does not check for secrets outside Git, like PR comments.
 
-More: [Roll out a new version](confluence/roll-out.md), [Drills](docs/drills.md), [Security Platform Guide](confluence/security-platform.md)
+More: [How to scan](docs/how-to-scan.md), [Roll out a new version](confluence/roll-out.md), [Drills](docs/drills.md), [Fix an npm package by hand](docs/fix-npm.md), [Security Platform Guide](confluence/security-platform.md)

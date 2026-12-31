@@ -52,6 +52,50 @@ Fails with exit 1: `no such version: v9.9.9`. No PR is opened.
 Passes with exit 0, but it shouldn't. Express is never checked.
 Look at the package list, not only the result.
 
+## 6. Key deleted, but still in an old commit
+
+This makes a fake key in a new folder. Never use a real one, and don't push it.
+
+    rm -rf /tmp/drill-key && git init -q /tmp/drill-key
+    echo "token = \"ghp_$(openssl rand -hex 18)\"" > /tmp/drill-key/key.py
+    git -C /tmp/drill-key add . && git -C /tmp/drill-key commit -qm "add key"
+    git -C /tmp/drill-key rm -q key.py && git -C /tmp/drill-key commit -qm "remove key"
+    ./scripts/scan-secrets.sh /tmp/drill-key; echo "exit: $?"
+
+Fails with exit 2, even though the file is gone.
+
+Fix: make a new key and turn off the old one. Then clean up the code.
+
+## 7. Only part of the history
+
+    rm -rf /tmp/drill-part
+    git clone -q --depth 1 https://github.com/jineshptl/python-demo-app.git /tmp/drill-part
+    ./scripts/scan-secrets.sh /tmp/drill-part; echo "exit: $?"
+
+Fails with exit 1: `partial clone`. Old commits are missing, so a leak could hide there.
+
+Fix: `git -C /tmp/drill-part fetch --unshallow`, then scan again.
+
+## 8. Exception that ran out
+
+    echo 'urllib3==1.24.1' >> /tmp/drill/requirements.txt
+    echo '[{"repo":"demo/app","package":"urllib3","id":"GHSA-test","owner":"me","reason":"drill","end_date":"2026-01-01"}]' > /tmp/old.json
+    EXCEPTIONS_FILE=/tmp/old.json ./scripts/scan.sh /tmp/drill demo/app; echo "exit: $?"
+    git -C /tmp/drill restore .
+
+Shows `EXPIRED EXCEPTION` and fails with exit 2.
+
+Fix: upgrade the package. If it needs more time, the owner asks for a new end date in a pull request.
+
+## 9. One repo in the list can't be scanned
+
+    printf 'jineshptl/python-demo-app\njineshptl/not-a-repo\n' > /tmp/repos.txt
+    ./scripts/scan-all.sh /tmp/repos.txt; echo "exit: $?"
+
+The good repo is still scanned. The other says `SCAN FAILED`, and the run ends with exit 1.
+
+Fix: check the name and that you have access. Don't count it as clean.
+
 ## See it on GitHub
 
 These PRs stay open to show a blocked merge:
