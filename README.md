@@ -5,14 +5,14 @@ A shared security scanner for my GitHub repos.
 - Syft lists packages.
 - Grype checks for vulnerabilities.
 - Betterleaks looks for passwords and keys.
-- GitHub Actions blocks PRs with serious issues.
+- GitHub Actions runs the scan on every PR. With the merge rule on, a failed scan blocks the merge.
 
 ![Scan results](docs/scan.png)
 
 ## How it works
 
-    pull request -> scan.yml -> list packages -> find vulnerabilities -> find secrets -> merge or block
-    every night  -> nightly.yml -> check the packages of every repo in policy/repos.txt
+    pull request -> scan.yml -> list packages -> find vulnerabilities -> find secrets -> pass or fail
+    once a day   -> nightly.yml -> check the packages of every repo in policy/repos.txt
 
 Each app has one small file, `security.yml`, that calls `scan.yml` here.
 
@@ -51,22 +51,26 @@ To run it now:
 
 ## Exit Codes
 
-- 0 = Pass
+- 0 = Nothing High or Critical, and no secrets. Lower problems are listed but pass.
 - 2 = High or critical vulnerability, or a secret
-- Other = Error
+- Other = Error, the scan did not finish
+
+For `coverage.sh`, 2 means some repos are not scanned.
 
 ## Add a Repo
 
 1. Copy [security.yml](https://github.com/jineshptl/python-demo-app/blob/main/.github/workflows/security.yml) into .github/workflows/ and merge it.
 2. Add OWNER/REPO to policy/repos.txt.
-3. Run ./scripts/protect-all.sh.
+3. When the owner is ready to block bad merges, run `./scripts/protect.sh OWNER/REPO`.
+
+Until step 3, the scan only reports.
 
 ## Exceptions
 
 To accept a finding for a short time, add it to policy/exceptions.json with a PR.
 Every field is required. After end_date, the finding fails the scan again.
 
-    [{"repo": "OWNER/REPO", "package": "NAME", "id": "CVE-ID",
+    [{"repo": "OWNER/REPO", "package": "NAME", "id": "CVE or GHSA ID",
       "owner": "WHO", "reason": "WHY", "end_date": "YYYY-MM-DD"}]
 
 ## Files
@@ -74,7 +78,7 @@ Every field is required. After end_date, the finding fails the scan again.
 Workflows (`.github/workflows/`)
 
 - `scan.yml`: the scan every app uses
-- `nightly.yml`: scans all apps every night
+- `nightly.yml`: scans the packages of all apps once a day
 - `test-scan.yml`: tests the scanner itself
 
 Policy (`policy/`)
@@ -88,7 +92,7 @@ Scripts (`scripts/`)
 
 - `scan.sh`: scans one folder
 - `scan-url.sh`: scans one GitHub repo
-- `scan-all.sh`: scans all apps and shows one table
+- `scan-all.sh`: scans the packages of all apps and lists the results
 - `scan-secrets.sh`: looks for passwords and keys
 - `sbom.sh`: lists the packages
 - `findings.sh`: turns a report into table rows
@@ -108,10 +112,13 @@ Test apps
 
 - Does not check your own code for bugs.
 - Does not check Terraform settings.
-- Python packages need exact versions.
+- Does not check Docker images.
+- Python packages in `requirements.txt` need exact versions. A project with only `pyproject.toml` can pass without being checked.
+- Skips npm test and build tools (dev dependencies).
 - A project without a lock file can pass without being checked.
 - Some Go and Java packages may be missed.
 - Does not check for secrets outside Git, like PR comments.
+- `scan-url.sh`, `scan-all.sh` and the nightly scan only work on public repos.
 
 More: [How to scan](docs/how-to-scan.md), [Roll out a new version](confluence/roll-out.md), [Drills](docs/drills.md), [Fix an npm package by hand](docs/fix-npm.md), [Security Platform Guide](confluence/security-platform.md)
 

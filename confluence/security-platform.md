@@ -6,15 +6,15 @@
 2. Syft lists packages.
 3. Grype checks for vulnerabilities.
 4. Betterleaks looks for passwords and keys, including in old commits.
-5. High or critical issues, or a secret, block the PR.
+5. High or critical issues, or a secret, fail the scan. With the merge rule on, that blocks the PR.
 
-Nightly scans check the packages of every repo in policy/repos.txt. They do not look for secrets.
+The nightly scan checks the packages of every repo in policy/repos.txt. It does not look for secrets.
 
 ## Add a Repo
 
 1. Copy [security.yml](https://github.com/jineshptl/python-demo-app/blob/main/.github/workflows/security.yml) into .github/workflows/ and merge it.
 2. Add OWNER/REPO to policy/repos.txt.
-3. Run ./scripts/protect-all.sh.
+3. When the owner is ready to block bad merges, run `./scripts/protect.sh OWNER/REPO`.
 
 ## Fix a Failed Scan
 
@@ -35,6 +35,8 @@ Python packages need exact versions, like flask==3.1.3.
 
 - Your own code
 - Terraform settings
+- Docker images
+- npm test and build tools (dev dependencies)
 - Some Go and Java packages
 - Python projects with only pyproject.toml
 - Projects without a lock file, like Node without package-lock.json
