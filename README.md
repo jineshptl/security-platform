@@ -38,12 +38,14 @@ Checks the packages of every repo in `policy/repos.txt` once a day. It does not 
 
 It is set for 4:17 AM New York time, but GitHub can start it hours late. The first two ran around noon.
 
-To see the report, open [Nightly scan](https://github.com/jineshptl/security-platform/actions/workflows/nightly.yml), click the newest run and scroll down to the summary.
+To see the report, sign in to GitHub, open [Nightly scan](https://github.com/jineshptl/security-platform/actions/workflows/nightly.yml), click the newest run and scroll down to the summary.
 
 ![Nightly report, six repos pass](docs/nightly.png)
 
 - Green = nothing High or Critical was found.
 - Red = a problem was found, or a scan broke. Open the run to see which repo.
+
+Example of a red run: [Nightly scan #4](https://github.com/jineshptl/security-platform/actions/runs/52992684082). I made it fail on purpose by scanning an app with an old `urllib3`.
 
 To run it now:
 
