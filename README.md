@@ -97,3 +97,5 @@ Test apps
 - Does not check for secrets outside Git, like PR comments.
 
 More: [How to scan](docs/how-to-scan.md), [Roll out a new version](confluence/roll-out.md), [Drills](docs/drills.md), [Fix an npm package by hand](docs/fix-npm.md), [Security Platform Guide](confluence/security-platform.md)
+
+Step by step: [Launch an app safely](confluence/launch-an-app.md), [Set up scanning for many repos](confluence/scan-many-repos.md)
