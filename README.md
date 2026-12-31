@@ -32,6 +32,23 @@ Each app has one small file, `security.yml`, that calls `scan.yml` here.
     ./scripts/scan-all.sh
     ./scripts/scan-secrets.sh https://github.com/OWNER/REPO
 
+## Nightly scan
+
+Checks the packages of every repo in `policy/repos.txt` once a day. It does not look for leaked passwords.
+
+It is set for 4:17 AM New York time, but GitHub can start it hours late. The first two ran around noon.
+
+To see the report, open [Nightly scan](https://github.com/jineshptl/security-platform/actions/workflows/nightly.yml), click the newest run and scroll down to the summary.
+
+![Nightly report, six repos pass](docs/nightly.png)
+
+- Green = nothing High or Critical was found.
+- Red = a problem was found, or a scan broke. Open the run to see which repo.
+
+To run it now:
+
+    gh workflow run nightly.yml --repo jineshptl/security-platform
+
 ## Exit Codes
 
 - 0 = Pass
