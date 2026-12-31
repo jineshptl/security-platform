@@ -47,6 +47,12 @@ To see the report, sign in to GitHub, open [Nightly scan](https://github.com/jin
 
 Example of a red run: [Nightly scan #4](https://github.com/jineshptl/security-platform/actions/runs/52992684082). I made it fail on purpose by scanning an app with an old `urllib3`.
 
+![Red report, one app has 13 problems in urllib3 and five apps pass](docs/nightly-red.png)
+
+GitHub also sends me an email when it fails:
+
+![Email from GitHub, Nightly scan: All jobs have failed](docs/nightly-email.png)
+
 To run it now:
 
     gh workflow run nightly.yml --repo jineshptl/security-platform
